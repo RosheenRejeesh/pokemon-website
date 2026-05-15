@@ -1,0 +1,57 @@
+<div class="pokemon-detail-container">
+  <div class="back-button">
+    <a routerLink="/" class="btn-back">← Back to List</a>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading Pokemon details...</div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && pokemon" class="detail-content">
+    <div class="detail-header">
+      <div class="pokemon-image-large">
+        <img [src]="pokemon.sprites.front_default"
+             [alt]="pokemon.name"
+             onerror="this.src='https://via.placeholder.com/300'">
+      </div>
+      <div class="pokemon-header-info">
+        <h1>{{ pokemon.name | titlecase }}</h1>
+        <p class="pokemon-id">#{{ pokemon.id }}</p>
+        <div class="types">
+          <span *ngFor="let type of pokemon.types" class="type-badge" [ngClass]="type.type.name">
+            {{ type.type.name | titlecase }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-body">
+      <div class="info-section">
+        <h2>Basic Info</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Height</label>
+            <span>{{ pokemon.height / 10 }} m</span>
+          </div>
+          <div class="info-item">
+            <label>Weight</label>
+            <span>{{ pokemon.weight / 10 }} kg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-section">
+        <h2>Stats</h2>
+        <div class="stats-list">
+          <div *ngFor="let stat of pokemon.stats" class="stat-item">
+            <label>{{ stat.stat.name | titlecase }}</label>
+            <div class="stat-bar">
+              <div class="stat-fill" [style.width.%]="(stat.base_stat / 255) * 100"></div>
+            </div>
+            <span class="stat-value">{{ stat.base_stat }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

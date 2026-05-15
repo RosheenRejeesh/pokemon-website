@@ -1,0 +1,33 @@
+<div class="pokemon-list-container">
+  <div *ngIf="loading" class="loading">Loading Pokemon...</div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && pokemonList.length > 0" class="content">
+    <div class="pokemon-grid">
+      <a *ngFor="let pokemon of pokemonList"
+         [routerLink]="['/pokemon', pokemon.name]"
+         class="pokemon-card">
+        <div class="pokemon-image">
+          <img [src]="'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + getPokemonId(pokemon.url) + '.png'"
+               [alt]="pokemon.name"
+               onerror="this.src='https://via.placeholder.com/96'">
+        </div>
+        <div class="pokemon-info">
+          <h3>{{ pokemon.name | titlecase }}</h3>
+          <p class="pokemon-id">#{{ getPokemonId(pokemon.url) }}</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="pagination">
+      <button (click)="previousPage()" [disabled]="currentOffset === 0" class="btn btn-prev">
+        ← Previous
+      </button>
+      <span class="page-info">Showing {{ currentOffset + 1 }} - {{ currentOffset + pokemonList.length }}</span>
+      <button (click)="nextPage()" class="btn btn-next">
+        Next →
+      </button>
+    </div>
+  </div>
+</div>
